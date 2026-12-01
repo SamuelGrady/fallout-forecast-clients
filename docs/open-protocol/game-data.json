@@ -235,7 +235,7 @@
       "legendary": false,
       "name": "Service Revolver",
       "pouch_cap": 0,
-      "reserve_cap": 36,
+      "reserve_cap": 72,
       "spawn_count": 1,
       "stack_cap": 1,
       "weapon": {
@@ -279,7 +279,7 @@
       "legendary": false,
       "name": "Pump Shotgun",
       "pouch_cap": 0,
-      "reserve_cap": 36,
+      "reserve_cap": 72,
       "spawn_count": 1,
       "stack_cap": 1,
       "weapon": {
@@ -323,7 +323,7 @@
       "legendary": false,
       "name": "Spray Rifle",
       "pouch_cap": 0,
-      "reserve_cap": 200,
+      "reserve_cap": 400,
       "spawn_count": 1,
       "stack_cap": 1,
       "weapon": {
@@ -367,7 +367,7 @@
       "legendary": false,
       "name": "Nail Driver",
       "pouch_cap": 0,
-      "reserve_cap": 120,
+      "reserve_cap": 240,
       "spawn_count": 1,
       "stack_cap": 1,
       "weapon": {
@@ -411,7 +411,7 @@
       "legendary": false,
       "name": "Hunting Rifle",
       "pouch_cap": 0,
-      "reserve_cap": 200,
+      "reserve_cap": 400,
       "spawn_count": 1,
       "stack_cap": 1,
       "weapon": {
@@ -455,7 +455,7 @@
       "legendary": false,
       "name": "Pressure Washer",
       "pouch_cap": 0,
-      "reserve_cap": 120,
+      "reserve_cap": 240,
       "spawn_count": 1,
       "stack_cap": 1,
       "weapon": {
@@ -499,7 +499,7 @@
       "legendary": false,
       "name": "Rock Salt Shotgun",
       "pouch_cap": 0,
-      "reserve_cap": 36,
+      "reserve_cap": 72,
       "spawn_count": 1,
       "stack_cap": 1,
       "weapon": {
@@ -543,7 +543,7 @@
       "legendary": false,
       "name": "Car-Battery Zapper",
       "pouch_cap": 0,
-      "reserve_cap": 80,
+      "reserve_cap": 160,
       "spawn_count": 1,
       "stack_cap": 1,
       "weapon": {
@@ -630,7 +630,7 @@
       "legendary": false,
       "name": "Harpoon Gun",
       "pouch_cap": 0,
-      "reserve_cap": 10,
+      "reserve_cap": 20,
       "spawn_count": 1,
       "stack_cap": 1,
       "weapon": {
@@ -674,7 +674,7 @@
       "legendary": false,
       "name": "Leaf Blower",
       "pouch_cap": 0,
-      "reserve_cap": 100,
+      "reserve_cap": 200,
       "spawn_count": 1,
       "stack_cap": 1,
       "weapon": {
@@ -718,7 +718,7 @@
       "legendary": true,
       "name": "Weather-Radio Disruptor",
       "pouch_cap": 0,
-      "reserve_cap": 12,
+      "reserve_cap": 24,
       "spawn_count": 1,
       "stack_cap": 1,
       "weapon": {
@@ -762,7 +762,7 @@
       "legendary": false,
       "name": "Leaky Nailgun",
       "pouch_cap": 0,
-      "reserve_cap": 120,
+      "reserve_cap": 240,
       "spawn_count": 1,
       "stack_cap": 1,
       "weapon": {
@@ -806,7 +806,7 @@
       "legendary": false,
       "name": "Boombox Launcher",
       "pouch_cap": 0,
-      "reserve_cap": 10,
+      "reserve_cap": 20,
       "spawn_count": 1,
       "stack_cap": 1,
       "weapon": {
@@ -850,7 +850,7 @@
       "legendary": false,
       "name": "Lucky Penny Revolver",
       "pouch_cap": 0,
-      "reserve_cap": 36,
+      "reserve_cap": 72,
       "spawn_count": 1,
       "stack_cap": 1,
       "weapon": {

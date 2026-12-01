@@ -24,6 +24,19 @@ Chronological log of every change affecting **Fallout Forecast**'s native multip
 
 ---
 
+## 2026-12-01 — Ammo economy: doubled reserve caps (`game-data.json`)
+
+- **Versions:** Open Protocol `v1` · `Net.PROTOCOL` `20`
+- **Tiers affected:** Full (`game-data.json`), Common (pickup behavior)
+- **Breaking:** No. No RPC, message or payload changed.
+- **Changes:**
+  - `game-data.json` → every `reserve_cap` doubled: shell 72, rifle 400, nail 240, water 240, cell 160, shaft 20, fuel 200, radio 24, rocket 20, revolver 72.
+  - Server-side only: an infected `ammo` pickup now refills every player who is `ok` or `downed`; each pickup gives the larger of 40% of a magazine or 15% of the reserve cap; Clearing raises every carried ammo type to at least half its cap; each airdrop holds an `ammo_box` per player; the infected bonus-drop chance is 5% × players ÷ the enemy-count scale.
+- **Client action:**
+  - **Thin:** None. Reserves still arrive in your snapshots.
+  - **Full:** Re-read `reserve_cap` from `game-data.json` if you show reserve bars or clamp reserves locally. Reserves still arrive via `_private_state`.
+- **Docs updated:** `game-data.json`
+
 ## 2026-12-01 — `Net.PROTOCOL` 20: Cumulus sac orbit angle in `BossCumulus._sync`
 
 - **Versions:** Open Protocol `v1` · `Net.PROTOCOL` `20` (was `19`)
