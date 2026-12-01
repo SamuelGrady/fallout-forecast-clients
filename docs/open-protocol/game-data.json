@@ -1298,6 +1298,7 @@
     "air_accel": 12.0,
     "bleed_out_time": 20.0,
     "capsule_radius": 0.4,
+    "coop_bleed_out_time": 30.0,
     "coyote_time": 0.12,
     "crawl_speed": 1.0,
     "crouch_height": 1.1,

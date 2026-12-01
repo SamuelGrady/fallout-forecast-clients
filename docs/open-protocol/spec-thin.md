@@ -251,7 +251,7 @@ Vectors are `[x,y,z]` metres rounded to 0.01. Angles are radians rounded to
 | `pos` | vec3 | Feet position. |
 | `vel` | vec3 | Velocity, m/s. |
 | `yaw`, `pitch` | number | Applied view (pitch already clamped). |
-| `state` | string | `ok` \| `downed` \| `turned` \| `out`. At 0 health you go `downed` (crawl, 20 s bleed-out, twice as fast in rain; a teammate revives with a 3 s Interact hold; solo players get one self-revive per wave). Bleeding out makes you `turned` in co-op (you are a hostile infected that other players can shoot; Fire is a melee swing) or `out` in solo (the run is lost when nobody is `ok`). Turned and out players return as `ok` at the next Clearing, teleported to a spawn. |
+| `state` | string | `ok` \| `downed` \| `turned` \| `out`. At 0 health you go `downed` (crawl, 20 s bleed-out solo or 30 s in co-op, twice as fast in rain; a teammate revives with a 3 s Interact hold; solo players get one self-revive per wave). Bleeding out makes you `turned` in co-op (you are a hostile infected that other players can shoot; Fire is a melee swing) or `out` in solo (the run is lost when nobody is `ok`). Turned and out players return as `ok` at the next Clearing, teleported to a spawn. |
 | `hp`, `hp_max` | number | Health (0.01 resolution). `hp_max` is 100, or 125 with the Chitin Suit mutation. |
 | `suit`, `suit_max` | number | Suit integrity; `suit_max` is 100. Acid rain drains suit first, then health. |
 | `exposed` | bool | `!sheltered || in_puddle`: acid can reach you while it rains. |

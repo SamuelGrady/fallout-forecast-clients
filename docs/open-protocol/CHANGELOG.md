@@ -24,6 +24,20 @@ Chronological log of every change affecting **Fallout Forecast**'s native multip
 
 ---
 
+## 2026-12-01 — Co-op balance pass: 30 s co-op bleed-out, `coop_bleed_out_time` in game data
+
+- **Versions:** Open Protocol `v1` · `Net.PROTOCOL` `19`
+- **Tiers affected:** Common (game behavior), Full (`game-data.json`)
+- **Breaking:** No. No RPC, message, payload or node path changed.
+- **Changes:**
+  - A downed player now starts with **30 s** of bleed-out in co-op (2+ players). Solo stays **20 s**. Rain and puddles still double the drain. The value still arrives in `_apply_vitals(..., bleed, ...)` and Thin `state` snapshots exactly as before. Only its starting value differs.
+  - `game-data.json` → `player.coop_bleed_out_time: 30.0` added next to `player.bleed_out_time: 20.0`.
+  - Server-side balance only (no wire effect): co-op enemy count, alive cap and health scaling lowered; at most 3 infected attack one player at once in co-op; Cumulus summons pause while the horde is above half the alive cap, and in co-op the regular final-wave horde stops at half once Cumulus is up; boss-part hits on client shots are lag-compensated; the wave-2 Gutter ambush is smaller for squads.
+- **Client action:**
+  - **Thin:** If you draw a bleed-out ring as `bleed / 20`, divide by 30 when more than one player is in the run (or by the first `bleed` value you saw after going `downed`).
+  - **Full:** Same as Thin. Read `player.coop_bleed_out_time` from the regenerated `game-data.json` instead of hard-coding 30.
+- **Docs updated:** `spec-thin.md`, `client-responsibilities.md`, `game-data.json`
+
 ## 2026-11-25 — Tolerate slow and blocked clients ([PR #2](https://github.com/kickofline/fallout-forecast/pull/2))
 
 - **Versions:** Open Protocol `v1` · `Net.PROTOCOL` `19`
@@ -38,6 +52,7 @@ Chronological log of every change affecting **Fallout Forecast**'s native multip
   - **Thin:** Existing clients can keep waiting for the first snapshot. Optionally send `loaded` when ready, or send valid input after `status run` to enable the negotiated rate. Request a sustainable rate and accept gaps in snapshots. Display a diagnostic if delivered and handle EOF or WebSocket close.
   - **Full:** Keep answering WebSocket control Pings and game RTT probes. Treat a server-initiated disconnect as terminal, displaying any available error or close reason. RPC envelopes and catalog are unchanged.
 - **Docs updated:** `spec-common.md`, `spec-thin.md`, `spec-full.md`, `KNOWN_ISSUES.md`, `conformance.md`, `AGENTS.md`
+
 
 ## 2026-11-25 — CIDR support for `FALLOUT_TRUSTED_PROXIES` (`d7c89ff`)
 

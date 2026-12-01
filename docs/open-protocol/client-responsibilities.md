@@ -124,7 +124,7 @@ shots resolve against stale positions.
 The host pushes `P_<id>._apply_vitals(hp, suit, new_state, bleed, tarp, max_hp, charge, invuln)`
 every 0.2 s (unreliable-ordered) for every player, **including you**. Treat it
 as authoritative: health, suit (0–100), state (`ok`, `downed`, `turned`, `out`),
-bleed-out seconds left (starts at 20 s), tarp raised, max health (100, 125
+bleed-out seconds left (starts at 20 s solo, 30 s co-op), tarp raised, max health (100, 125
 with Chitin Suit), static charge 0–1, invulnerable (spawn/revive grace).
 
 - `downed`: crawl at 1 m/s, low camera; teammates revive you (§8).
