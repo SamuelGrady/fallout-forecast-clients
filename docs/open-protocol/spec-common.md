@@ -154,7 +154,7 @@ terminal `error` (§4.4) followed by close:
 | `tier` | string | Accepted tier. |
 | `enc` | string | Accepted encoding. |
 | `you` | integer ≥ 2 | Your player id. Thin: small sequential ids starting at 2. Full: a random positive 31-bit Godot peer id (e.g. `234289745`). Peer 1 is the server and never a player. |
-| `game_protocol` | integer | The game's own protocol number (`Net.PROTOCOL`, currently **19**). Full clients MUST compare it with the protocol they implement (§5). |
+| `game_protocol` | integer | The game's own protocol number (`Net.PROTOCOL`, currently **20**). Full clients MUST compare it with the protocol they implement (§5). |
 | `maps` | array of `{id, name}` | Selectable maps, e.g. `[{"id":"pinecrest","name":"PINECREST"},{"id":"harbor","name":"HARBOR POINT"},{"id":"maple_hollow","name":"MAPLE HOLLOW"}]`. Discover maps from here; do not hard-code. |
 | tier fields | | Thin echoes `rate`, `radius`, `max_enemies`. |
 

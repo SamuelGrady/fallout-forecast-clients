@@ -1565,9 +1565,9 @@
           "name": "PlayerSpawn",
           "path": "Main/Level/PlayerSpawns/PlayerSpawn",
           "pos": [
-            -5.2,
+            -8.5,
             0.08,
-            35.0
+            40.2
           ],
           "yaw": 0.0
         },
@@ -1575,9 +1575,9 @@
           "name": "PlayerSpawn2",
           "path": "Main/Level/PlayerSpawns/PlayerSpawn2",
           "pos": [
-            -2.8,
+            -10.5,
             0.08,
-            35.0
+            40.2
           ],
           "yaw": 0.0
         },
@@ -1585,9 +1585,9 @@
           "name": "PlayerSpawn3",
           "path": "Main/Level/PlayerSpawns/PlayerSpawn3",
           "pos": [
-            -5.2,
+            -9.5,
             0.08,
-            37.4
+            41.7
           ],
           "yaw": 0.0
         },
@@ -1595,9 +1595,9 @@
           "name": "PlayerSpawn4",
           "path": "Main/Level/PlayerSpawns/PlayerSpawn4",
           "pos": [
-            -2.8,
+            -12.5,
             0.08,
-            37.4
+            39.8
           ],
           "yaw": 0.0
         }
@@ -3846,9 +3846,9 @@
           "name": "P1",
           "path": "Main/Level/PlayerSpawns/P1",
           "pos": [
-            -2.0,
+            -4.0,
             0.0,
-            0.5
+            7.75
           ],
           "yaw": 0.0
         },
@@ -3856,9 +3856,9 @@
           "name": "P2",
           "path": "Main/Level/PlayerSpawns/P2",
           "pos": [
-            2.0,
+            -2.0,
             0.0,
-            0.5
+            7.75
           ],
           "yaw": 0.0
         },
@@ -3866,9 +3866,9 @@
           "name": "P3",
           "path": "Main/Level/PlayerSpawns/P3",
           "pos": [
-            -2.0,
             0.0,
-            3.0
+            0.0,
+            7.75
           ],
           "yaw": 0.0
         },
@@ -3878,7 +3878,7 @@
           "pos": [
             2.0,
             0.0,
-            3.0
+            7.75
           ],
           "yaw": 0.0
         }

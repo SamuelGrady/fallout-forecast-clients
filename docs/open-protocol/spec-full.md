@@ -42,13 +42,13 @@ is listed in [rpc-catalog.md](rpc-catalog.md) (machine-readable:
 `name` is ignored on Full. Reply:
 
 ```json
-{"t":"welcome","v":1,"tier":"full","enc":"json","you":234289745,"game_protocol":19,"maps":[{"id":"pinecrest","name":"PINECREST"},{"id":"harbor","name":"HARBOR POINT"},{"id":"maple_hollow","name":"MAPLE HOLLOW"}]}
+{"t":"welcome","v":1,"tier":"full","enc":"json","you":234289745,"game_protocol":20,"maps":[{"id":"pinecrest","name":"PINECREST"},{"id":"harbor","name":"HARBOR POINT"},{"id":"maple_hollow","name":"MAPLE HOLLOW"}]}
 ```
 
 - `you` is your peer id (random, 2 … 2^31-1). Your player node in a run is
   `Main/Players/P_<you>`.
 - `game_protocol` MUST equal the protocol your RPC implementation targets
-  (`open-protocol-schema.json` → `game_protocol`, currently 19). If it differs,
+  (`open-protocol-schema.json` → `game_protocol`, currently 20). If it differs,
   your RPC table is stale: stop, or regenerate your bindings.
 - From now on the server may already send you `Net._rtt_ping` (1 Hz) and some
   broadcasts; answer `_rtt_ping` (§ [client-responsibilities §4](client-responsibilities.md#4-rtt-keepalive)).
@@ -77,7 +77,7 @@ Outcomes:
 - **Accepted:** you are added to the roster and every roster peer (you included)
   receives `Net._push_roster(...)` (§4). If a run is in progress the server then
   sends you `Net._start_run(map_id)` immediately (late join, §5).
-- **Rejected:** `Net._reject(reason)` with `"UPDATE REQUIRED (v19, YOU HAVE v18)"`
+- **Rejected:** `Net._reject(reason)` with `"UPDATE REQUIRED (v20, YOU HAVE v19)"`
   (protocol mismatch) or `"SERVER FULL"` (4 players already), then the server
   closes the connection about 0.5 s later. Show `reason` to the user.
 
@@ -351,19 +351,19 @@ decoder that ignores bits 16–17 misreads the element-type word as the count.
 
 Payloads as sent on WebSocket. On raw TCP prepend the 4-byte length shown.
 
-**1. `Net._hello('{"name":"3DS","color":1,"skin":0,"colors":[]}', 19)`** — 80 bytes, TCP prefix `50 00 00 00`:
+**1. `Net._hello('{"name":"3DS","color":1,"skin":0,"colors":[]}', 20)`** — 80 bytes, TCP prefix `50 00 00 00`:
 
 ```text
 03 02 00 03 00 4e 65 74 06 5f 68 65 6c 6c 6f 02
 04 00 00 00 2d 00 00 00 7b 22 6e 61 6d 65 22 3a
 22 33 44 53 22 2c 22 63 6f 6c 6f 72 22 3a 31 2c
 22 73 6b 69 6e 22 3a 30 2c 22 63 6f 6c 6f 72 73
-22 3a 5b 5d 7d 00 00 00 02 00 00 00 13 00 00 00
+22 3a 5b 5d 7d 00 00 00 02 00 00 00 14 00 00 00
 ```
 
 `03` tag · `02` reliable · `00` channel · `03 00` + `Net` · `06` + `_hello` ·
 `02` argc · `04 00 00 00` STRING, `2d 00 00 00` 45 bytes, the JSON text, `00 00 00`
-pad · `02 00 00 00` INT (i32) `13 00 00 00` = 19.
+pad · `02 00 00 00` INT (i32) `14 00 00 00` = 20.
 
 **2. `Net._request_ready(true)`** — 32 bytes, prefix `20 00 00 00`:
 
@@ -516,7 +516,7 @@ Guard against double-applying your own:
 | `_receive_hits` hits | `[[killed:bool, critical:bool, pos:Vector3, damage:int, enemy_id:int], ...]` |
 | `_enemy_impacts` rows | `[[enemy_net_id:int, dir:Vector3, critical:bool], ...]` |
 | `_despawn_enemy` drops | `[[pos:Vector3, flavor:String], ...]` (visual; real pickups follow as `RunLoot._spawn`) |
-| `BossCumulus._sync` | `(pos:Vector3, parts:[sac0, sac1, sac2, core] health floats, sacs:int left, burn:float)` |
+| `BossCumulus._sync` | `(pos:Vector3, parts:[sac0, sac1, sac2, core] health floats, sacs:int left, burn:float, orbit:float sac orbit angle in radians)` |
 | `_finish` results | `{"won":bool,"map_id":String,"waves":int survived,"wave_reached":int,"endless":bool,"endless_score":int,"seconds":int,"squad_mutations":[display names],"players":{int peer: {"name","kills","revives","turned","cursed","weapon"}}}` |
 | Enemy kind (`_spawn_enemy.kind`) | 0 Drip, 1 Gutter, 2 Mister, 3 Sleet, 4 Hailstone, 5 Undertow, 6 Static, 7 Smog, 8 Thunderhead (note: differs from the Thin `type` enum order) |
 | Weather phase (`_receive_phase.new_phase`) | 0 Calm, 1 Mutation Roll (legacy, never sent), 2 Drizzle, 3 Downpour, 4 Clearing |

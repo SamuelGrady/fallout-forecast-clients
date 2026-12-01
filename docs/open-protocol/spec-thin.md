@@ -47,7 +47,7 @@ values in `welcome`:
 `welcome` example (the server writes `radius` as a float):
 
 ```json
-{"t":"welcome","v":1,"game_protocol":19,"you":2,"maps":[{"id":"pinecrest","name":"PINECREST"},{"id":"harbor","name":"HARBOR POINT"},{"id":"maple_hollow","name":"MAPLE HOLLOW"}],"tier":"thin","enc":"json","rate":10,"radius":0.0,"max_enemies":-1}
+{"t":"welcome","v":1,"game_protocol":20,"you":2,"maps":[{"id":"pinecrest","name":"PINECREST"},{"id":"harbor","name":"HARBOR POINT"},{"id":"maple_hollow","name":"MAPLE HOLLOW"}],"tier":"thin","enc":"json","rate":10,"radius":0.0,"max_enemies":-1}
 ```
 
 Immediately after `welcome` the server sends `status` `lobby` and one `lobby`.

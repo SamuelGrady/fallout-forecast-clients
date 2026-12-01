@@ -224,7 +224,7 @@
       "name": "False Clearing"
     }
   ],
-  "game_protocol": 19,
+  "game_protocol": 20,
   "generated_by": "tools/open_protocol/gen_reference.gd",
   "items": [
     {

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "open_protocol_version": 1,
-  "game_protocol": 19,
+  "game_protocol": 20,
   "generated_by": "tools/open_protocol/gen_schema.gd",
   "node_count": 13,
   "rpc_count": 102,
@@ -172,6 +172,12 @@
         },
         {
           "name": "burn",
+          "type": "float",
+          "type_id": 3,
+          "optional": false
+        },
+        {
+          "name": "orbit",
           "type": "float",
           "type_id": 3,
           "optional": false

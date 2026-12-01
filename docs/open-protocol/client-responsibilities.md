@@ -271,7 +271,9 @@ pad offsets in cabinet-local space: `offer_1/2/3` at (−0.62 | 0 | 0.62, 1.25,
   (a new group is arriving there).
 - HUD: `Main/Enemies._sync_progress(wave, left, total, recovery, score)` ≈ 3.6 Hz.
 - Wave 5 boss: `GameManager._spawn_boss(at)` creates `Main/Enemies/BossCumulus`;
-  `BossCumulus._sync(pos, parts, sacs, burn)` (parts = 3 sac healths + core),
+  `BossCumulus._sync(pos, parts, sacs, burn, orbit)` (parts = 3 sac healths + core;
+  orbit = sac orbit angle in radians: place sac i at `orbit + i·TAU/3`, radius 5,
+  y -1.2 in boss space, and advance it locally at `0.55 + 0.22·(3 - sacs)` rad/s),
   `BossCumulus._died()`.
 
 ## 10. Weather, puddles and lightning

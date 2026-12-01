@@ -24,6 +24,36 @@ Chronological log of every change affecting **Fallout Forecast**'s native multip
 
 ---
 
+## 2026-12-01 — `Net.PROTOCOL` 20: Cumulus sac orbit angle in `BossCumulus._sync`
+
+- **Versions:** Open Protocol `v1` · `Net.PROTOCOL` `20` (was `19`)
+- **Tiers affected:** Full, Native
+- **Breaking:** Yes for Full and native clients: `game_protocol` is now `20`, and `_sync` has a fifth argument. Thin is unaffected (Thin snapshots carry no boss data; `v` stays `1`).
+- **Changes:**
+  - `Main/Enemies/BossCumulus._sync(pos: Vector3, parts: Array, sacs: int, burn: float)` → `_sync(pos: Vector3, parts: Array, sacs: int, burn: float, orbit: float)`. Still reliable, channel 0, `authority`, 10 Hz to peers in the run.
+  - `orbit` = the host's sac orbit angle in radians, in `[0, TAU)`. Sac `i` sits at `(cos(orbit + i·TAU/3)·5, -1.2, sin(orbit + i·TAU/3)·5)` in boss-local space (the boss node is scaled 1.42). The angle now advances continuously at `0.55 + 0.22·(3 - sacs)` rad/s, so it no longer jumps when a sac pops.
+  - Before this, every peer derived the angle from its own spawn time, so clients (late joiners most of all) saw the sacs somewhere other than where the host checked hits.
+  - Host-side: client shots at boss parts rewind the boss center by the usual rewind + 120 ms and the sac orbit by the usual rewind only.
+  - `Net._reject` text for old clients: `"UPDATE REQUIRED (v20, YOU HAVE v19)"`.
+- **Client action:**
+  - **Thin:** None.
+  - **Full:** Send `20` in `Net._hello`. Decode the fifth `_sync` argument; keep a local angle, advance it each frame at the rate above, and ease toward the received `orbit` (snap if it is more than about 0.6 rad off). Regenerated `open-protocol-schema.json`, `rpc-catalog.md`, `game-data.json` (`game_protocol: 20`). The `transcripts/` files were captured at protocol 19; only their `game_protocol` number differs.
+- **Docs updated:** `spec-common.md`, `spec-full.md`, `spec-thin.md`, `client-responsibilities.md`, `game-reference.md`, `open-protocol-schema.json`, `rpc-catalog.md`, `game-data.json`
+
+## 2026-12-01 — Player spawns moved under cover (Pinecrest, Maple Hollow)
+
+- **Versions:** Open Protocol `v1` · `Net.PROTOCOL` `19`
+- **Tiers affected:** Full (`level-markers.json`), Common (spawn behavior)
+- **Breaking:** No. Node names, paths and counts are unchanged; only positions moved.
+- **Changes:**
+  - `maps.pinecrest.player_spawn` `P1`–`P4`: from (±2, 0, 0.5 / 3) on open Main Street to x = -4, -2, 0, 2 at y 0, z 7.75, under the Block B awning.
+  - `maps.maple_hollow.player_spawn` `PlayerSpawn`–`PlayerSpawn4`: from (-5.2 / -2.8, 0.08, 35 / 37.4) to (-8.5, 0.08, 40.2), (-10.5, 0.08, 40.2), (-9.5, 0.08, 41.7), (-12.5, 0.08, 39.8), under the Ranger Station porch roof.
+  - Harbor spawns were already covered and did not move. Every player spawn now passes the roof ray (`roof_ray` in `game-data.json`) at the marker and 0.75 m around it.
+- **Client action:**
+  - **Thin:** None. The server places you.
+  - **Full:** Re-copy `level-markers.json` if you bundle it. A stale copy only matters if you predict your own spawn position before the server's first transform.
+- **Docs updated:** `level-markers.json`
+
 ## 2026-12-01 — Co-op balance pass: 30 s co-op bleed-out, `coop_bleed_out_time` in game data
 
 - **Versions:** Open Protocol `v1` · `Net.PROTOCOL` `19`

@@ -2,7 +2,7 @@
 
 Use [game-data.json](game-data.json) for machine-readable game constants and
 [level-markers.json](level-markers.json) for coordinates and node paths. These
-exports describe game protocol 19. The server's snapshots and RPCs drive live
+exports describe game protocol 20. The server's snapshots and RPCs drive live
 state.
 
 ## 1. Units and axes
