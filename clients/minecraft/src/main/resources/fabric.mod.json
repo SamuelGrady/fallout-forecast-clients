@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "falloutforecast",
+  "version": "${version}",
+  "name": "Fallout Forecast",
+  "description": "Fallout Forecast inside Minecraft: a full Open Protocol client that joins the same co-op lobbies and runs as the native game, with its maps, models, sounds and retro VHS look.",
+  "authors": ["Sam Grady"],
+  "contributors": ["Fallout Forecast by Sam & Drew (kickofline/fallout-forecast)"],
+  "contact": {
+    "homepage": "https://github.com/kickofline/fallout-forecast",
+    "sources": "https://github.com/kickofline/fallout-forecast-clients"
+  },
+  "license": "See README",
+  "icon": "assets/falloutforecast/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.falloutforecast.mc.client.FalloutForecastClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
