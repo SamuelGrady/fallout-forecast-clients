@@ -6,6 +6,7 @@ Alternative clients, shared GLES2 asset pack, and implementer documentation for 
 
 - **Car (`clients/car/`):** Godot 3.6.3 GLES2 Android APK targeting a 2017 Honda Android 5.1.1 head unit (`armeabi-v7a`, PowerVR SGX 544MP), connecting over the Open Protocol **Thin** tier. See [clients/car/README.md](clients/car/README.md).
 - **Terminal ASCII (`clients/tui/`):** Rust terminal client rendering the game in 3D & top-down ASCII over the Open Protocol **Full** tier (WebSocket `ws://`/`wss://` + raw TCP, JSON + binary Variant codecs). See [clients/tui/README.md](clients/tui/README.md).
+- **Minecraft (`clients/minecraft/`):** Fabric mod for Minecraft 1.21.1 (Java) that plays the game inside Minecraft over the Open Protocol **Full** tier (WebSocket + raw TCP, JSON + binary Variant codecs), with the shared maps, models and audio and Minecraft-style menus and HUD. See [clients/minecraft/README.md](clients/minecraft/README.md).
 - **3DS / embedded / custom ports:** Build directly against the shared `assets/` pack and [Open Protocol implementer docs](docs/open-protocol/AGENTS.md).
 
 ## Live Open Protocol Endpoints

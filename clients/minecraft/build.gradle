@@ -1,0 +1,77 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    it.options.encoding = 'UTF-8'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+// Generates the mod's resources from this repo's shared asset pack and Open Protocol docs: copies the GLBs,
+// icons, fonts and protocol data, and converts the audio to Ogg Vorbis (needs python3 and ffmpeg on PATH).
+// The output lives in build/ so the repo holds one copy of the assets.
+def clientsRepo = file(project.property('clients_repo'))
+def generatedResources = layout.buildDirectory.dir('generated/ff-resources')
+tasks.register('syncGameAssets', Exec) {
+    group = 'fallout forecast'
+    description = 'Generate mod resources from ../../assets and ../../docs/open-protocol'
+    inputs.dir(new File(clientsRepo, 'assets'))
+    inputs.dir(new File(clientsRepo, 'docs/open-protocol'))
+    inputs.file('tools/sync_assets.py')
+    outputs.dir(generatedResources)
+    commandLine 'python3', 'tools/sync_assets.py', clientsRepo.path, generatedResources.get().asFile.path
+}
+sourceSets.main.resources.srcDir(generatedResources)
+tasks.named('processResources') { dependsOn 'syncGameAssets' }
+
+// Runs the Minecraft-independent core tests (codec vs transcripts, replay, physics, models) with plain javac.
+tasks.register('coreTests', Exec) {
+    group = 'verification'
+    commandLine 'bash', 'run-core-tests.sh', project.property('clients_repo')
+    environment 'TESTS', 'CodecTest ReplayTest AssetTest'
+}
+
+jar {
+    from("LICENSE") { rename { "${it}_${project.base.archivesName.get()}" } }
+}
+
+// Dev only: `./gradlew runClient -PffmcFreeRoam=pinecrest` opens Free Roam straight from the title screen.
+loom {
+    runs {
+        client {
+            if (project.hasProperty('ffmcFreeRoam')) vmArg "-Dffmc.freeroam=${project.property('ffmcFreeRoam')}"
+            if (project.hasProperty('ffmcOpen')) vmArg "-Dffmc.open=${project.property('ffmcOpen')}"
+            if (project.hasProperty('ffmcStarter')) vmArg "-Dffmc.starter=true"
+        }
+    }
+}
